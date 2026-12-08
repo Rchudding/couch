@@ -1,0 +1,43 @@
+{
+  "name": "couch-session",
+  "version": "0.1.0",
+  "description": "Couch: share a live AI coding session with friends, peer to peer, with a short join code. The host approves every prompt and every tool.",
+  "scripts": {
+    "build": "tsup && node scripts/copy-ui.mjs",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "lint": "eslint src/ tests/",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\""
+  },
+  "author": "Ruben Dunning",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.337",
+    "b4a": "^1.9.1",
+    "hyperswarm": "^4.17.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  },
+  "bin": {
+    "couch": "./dist/cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist/",
+    "commands/",
+    ".claude-plugin/"
+  ],
+  "private": true
+}

@@ -1,0 +1,11 @@
+{
+  "name": "couch",
+  "owner": { "name": "Ruben Dunning" },
+  "plugins": [
+    {
+      "name": "couch",
+      "source": "./",
+      "description": "Share a live AI coding session with friends, peer to peer, using a short join code."
+    }
+  ]
+}

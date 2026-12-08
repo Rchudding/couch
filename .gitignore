@@ -1,0 +1,6 @@
+dist/
+node_modules/
+.env
+coverage/
+*.tsbuildinfo
+docs/competitors.md

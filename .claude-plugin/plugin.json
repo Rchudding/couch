@@ -1,0 +1,8 @@
+{
+  "name": "couch",
+  "description": "Share a live AI coding session with friends, peer to peer, using a short join code. The host approves every guest, every prompt and every tool. Adds /couch.",
+  "version": "0.1.0",
+  "author": { "name": "Ruben Dunning" },
+  "license": "UNLICENSED",
+  "keywords": ["multiplayer", "pair-programming", "p2p", "session-sharing"]
+}

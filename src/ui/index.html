@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Couch</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <aside class="side" aria-label="Room">
+        <div class="brand">
+          <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 11V8.5A2.5 2.5 0 0 1 7.5 6h9A2.5 2.5 0 0 1 19 8.5V11" />
+            <path
+              d="M3 12.5a2 2 0 0 1 4 0V15h10v-2.500a2 2 0 0 1 4 0V17a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"
+            />
+            <path d="M6 18v1.500M18 18v1.500" />
+          </svg>
+          <span>Couch</span>
+        </div>
+        <div id="side-body" class="side-body"></div>
+        <div id="side-foot" class="side-foot"></div>
+      </aside>
+
+      <main class="stage">
+        <header id="stage-head" class="stage-head"></header>
+        <div id="scroll" class="scroll">
+          <div id="transcript" class="transcript" aria-live="polite"></div>
+        </div>
+        <div id="dock" class="dock"></div>
+        <div id="status" class="status"></div>
+        <form id="composer" class="composer">
+          <textarea id="prompt" rows="1" maxlength="8000" aria-label="Prompt"></textarea>
+          <button id="send" type="submit" class="btn primary"></button>
+        </form>
+      </main>
+
+      <aside class="chat" aria-label="Side chat">
+        <div class="chat-head">Side chat</div>
+        <div id="chat-scroll" class="chat-scroll"><div id="chat-list" class="chat-list"></div></div>
+        <form id="chat-form" class="chat-form">
+          <input
+            id="chat-input"
+            maxlength="1000"
+            placeholder="Say something"
+            aria-label="Chat message"
+            autocomplete="off"
+          />
+        </form>
+      </aside>
+    </div>
+    <div id="overlay" class="overlay" hidden></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

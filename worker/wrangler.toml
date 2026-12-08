@@ -1,0 +1,16 @@
+# The small hosted piece that hands a buyer their licence key straight after they pay.
+name = "couch-keys"
+main = "index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+# Stripe product ids for each licence.
+PRODUCT_COUCH = "prod_Vly2Z8AHlEEgmv"
+PRODUCT_BIG = "prod_Vly3ltazGNAxfP"
+# The website addresses allowed to start a checkout from the payment form.
+SITE_ORIGINS = "https://getcouch.pages.dev"
+
+# Two secrets are added by hand and never stored in this folder:
+#   STRIPE_KEY   a restricted Stripe key that can read and write Checkout Sessions, nothing else
+#   SIGNING_KEY  the contents of the licence signing key file

@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Couch: code with friends on one AI session</title>
+<meta name="claude:search" content="Landing page for Couch, a peer to peer tool for sharing a live AI coding session with friends using a short join code. A black and electric blue halftone design with a dot picture of a sofa that is lit from wherever the pointer is, mock approval cards, a host and guest redaction switch, and install commands. Similar to a SaaS product homepage or a developer tool launch page.">
+<meta name="description" content="Couch shares your live AI coding session with friends, peer to peer, with a short join code. The host approves every guest, every prompt and every tool.">
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%232f3fff'/%3E%3Cpath d='M6 11V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2M4 12.500a1.700 1.700 0 0 1 3.400 0V15h9.200v-2.500a1.700 1.700 0 0 1 3.400 0V17H4z' fill='none' stroke='%23fff' stroke-width='1.600' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050507;--bg2:#0a0a11;--panel:#0c0c15;--blue:#2f3fff;--blue-soft:#96a0ff;
+  --text:#f5f6ff;--muted:#b9bcd6;--rule:rgba(255,255,255,.18);--rule-soft:rgba(255,255,255,.11);
+  --sans:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --w:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1.04;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border:1px solid transparent;border-radius:3px;
+  font:500 14px/1 var(--sans);letter-spacing:-.005em;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .12s,background .12s,border-color .12s}
+.btn:active{transform:translateY(1px)}
+.btn.solid{background:var(--blue);color:#fff}
+.btn.solid:hover{background:#4656ff}
+.btn.ghost{background:rgba(5,5,7,.85);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn.ghost:hover{border-color:#fff}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--bg);color:#fff;min-height:min(900px,100svh);overflow:hidden;isolation:isolate}
+#dots{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.hero.no-gl #dots{display:none}
+.hero.no-gl{background:radial-gradient(circle at 70% 60%,rgba(47,63,255,.5),transparent 55%),radial-gradient(circle,#2f3fff 1.6px,transparent 2px) 0 0/9px 9px,var(--bg)}
+.hero .wrap{position:relative;min-height:inherit;border-left:1px solid var(--rule-soft);border-right:1px solid var(--rule-soft)}
+.nav{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:19px;text-decoration:none;letter-spacing:-.02em}
+.logo svg{width:24px;height:24px;background:var(--blue);border-radius:3px;padding:3px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.nav nav{display:flex;gap:28px;margin-left:auto;font:500 14px var(--sans)}
+.nav nav a{text-decoration:none}
+.nav nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.strip{display:flex;align-items:center;height:46px;border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft);margin:0 -28px;padding:0 28px;font:500 13px var(--sans);overflow:hidden;white-space:nowrap;background:rgba(5,5,7,.6)}
+.strip span{padding-right:26px;margin-right:26px;border-right:1px solid var(--rule-soft);height:46px;display:flex;align-items:center;gap:10px}
+.strip span:last-child{border:0}
+.tag{background:var(--blue);color:#fff;padding:3px 8px;border-radius:3px;font-weight:500}
+.hero-copy{padding:clamp(48px,9vh,96px) 0 0;max-width:540px}
+.hero h1{font-size:clamp(42px,5.6vw,76px)}
+.hero-copy p{margin-top:22px;font-size:18px;max-width:420px}
+.hero-cta{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.join{position:absolute;left:28px;bottom:34px;display:flex;align-items:stretch;background:var(--bg);color:#fff;border:1px solid var(--blue);border-radius:3px}
+.join div{padding:10px 16px}
+.join small{display:block;font:500 12px var(--sans);color:var(--muted);margin-bottom:2px}
+.join b{font:500 16px var(--mono)}
+.join button{border:0;border-left:1px solid var(--blue);background:none;font:500 14px var(--sans);padding:0 16px;cursor:pointer;color:#fff}
+.join button:hover{background:var(--blue)}
+.sound{position:absolute;right:28px;bottom:34px;height:34px;padding:0 12px;background:rgba(5,5,7,.85);color:var(--muted);border:1px solid var(--rule);border-radius:3px;font:500 13px var(--sans);cursor:pointer}
+.sound:hover{color:#fff;border-color:#fff}
+.hero-copy,.join{transition:opacity .45s}
+.hero.gaming .hero-copy,.hero.gaming .join{opacity:0;pointer-events:none}
+.tv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;display:flex;gap:18px;padding:16px;background:#050507;border:1px solid var(--blue);border-radius:4px;box-shadow:0 0 80px rgba(47,63,255,.55);max-width:calc(100% - 24px)}
+.tv[hidden]{display:none}
+.tv canvas{display:block;background:#07070d;border:1px solid var(--rule);touch-action:none;max-height:62vh;width:auto}
+.tv-side{display:flex;flex-direction:column;gap:14px;min-width:150px;font:500 13px var(--sans);color:var(--muted)}
+.tv-side b{display:block;font:500 26px var(--mono);color:#fff;letter-spacing:-.02em}
+.tv-side p{font-size:12px;line-height:1.5}
+.tv-keys{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
+.tv-keys button,.tv-side .back{height:38px;background:none;color:#fff;border:1px solid var(--rule);border-radius:3px;font:500 13px var(--sans);cursor:pointer}
+.tv-keys button:active{background:var(--blue)}
+.tv-side .back:hover{border-color:#fff}
+@media (max-width:560px){.tv{flex-direction:column;gap:10px;padding:10px}.tv canvas{max-height:46vh;margin:0 auto}.tv-side{min-width:0;gap:8px}.tv-side p{display:none}.tv-side b{font-size:20px;display:inline;margin-left:6px}.tv-keys{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- sections ---------- */
+section{padding:104px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+.split h2{font-size:clamp(32px,3.7vw,50px);max-width:460px}
+.split p{color:var(--muted);font-size:16px;max-width:440px;justify-self:end}
+.eyebrow{font:500 14px var(--sans);color:var(--blue-soft);margin-bottom:16px;display:block}
+
+/* three blue cards with black UI inside */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{position:relative;background:var(--blue);color:#fff;padding:26px 26px 24px;min-height:430px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.card::before{content:'';position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(circle,#050507 1.900px,transparent 2.100px) 0 0/8px 8px,radial-gradient(circle,#050507 1.900px,transparent 2.100px) 4px 4px/8px 8px;
+  -webkit-mask-image:var(--fade);mask-image:var(--fade);opacity:.5}
+.card:nth-child(1){--fade:radial-gradient(120% 60% at 100% 0%,#000,transparent 70%)}
+.card:nth-child(2){--fade:radial-gradient(90% 55% at 0% 0%,#000,transparent 72%)}
+.card:nth-child(3){--fade:linear-gradient(to bottom,#000,transparent 42%)}
+.panel{background:var(--bg);color:#fff;padding:18px;border-radius:3px;font-size:15px;box-shadow:0 0 0 6px rgba(5,5,7,.28)}
+.panel .k{font:500 13px var(--sans);color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--blue);flex:none}
+.panel .big{font:500 22px var(--mono);letter-spacing:-.02em}
+.panel .cmd{margin-top:10px;padding:8px 10px;background:#161624;font:400 13px var(--mono);border-radius:3px}
+.panel .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.panel .row .btn{height:32px;padding:0 12px;font-size:13px}
+.panel pre{margin:8px 0 0;padding:10px 12px;background:#161624;color:#fff;font:400 13px var(--mono);border-radius:3px;white-space:pre-wrap}
+.people{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.people div{display:flex;align-items:center;gap:9px;font-size:15px}
+.people i{font:500 12px var(--sans);font-style:normal;margin-left:auto;color:var(--muted);border:1px solid var(--rule);padding:1px 7px;border-radius:3px}
+.card h3{margin-top:auto;padding-top:28px;font-size:22px;letter-spacing:-.02em}
+.card p{margin-top:8px;font-size:16px;max-width:320px}
+
+/* steps */
+.steps{background:var(--bg2);border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft)}
+.step-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}
+.step{padding:28px 28px 8px 0;border-right:1px solid var(--rule)}
+.step + .step{padding-left:28px}
+.step:last-child{border:0}
+.step .n{font:500 14px var(--sans);color:var(--blue-soft)}
+.step h3{font-size:26px;margin:14px 0 8px}
+.step p{color:var(--muted);font-size:16px}
+.term{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;background:var(--bg);color:#fff;border:1px solid var(--blue);padding:11px 12px 11px 14px;font:400 14px var(--mono);border-radius:3px}
+.term code{font:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.term code::before{content:'> ';color:var(--blue-soft)}
+.copy{border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font:500 13px var(--sans);padding:4px 10px;border-radius:3px;cursor:pointer;flex:none}
+.copy:hover{background:#fff;color:var(--bg)}
+
+/* safety: blue with black halftone */
+.safety{position:relative;background:var(--blue);color:#fff;overflow:hidden;isolation:isolate}
+.safety::before{content:'';position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(circle,#050507 2.300px,transparent 2.500px) 0 0/10px 10px,radial-gradient(circle,#050507 2.300px,transparent 2.500px) 5px 5px/10px 10px;
+  -webkit-mask-image:radial-gradient(60% 80% at 100% 0%,#000,transparent 70%);mask-image:radial-gradient(60% 80% at 100% 0%,#000,transparent 70%);opacity:.75}
+.safety .eyebrow{color:#fff}
+.safety .split p{color:#fff}
+.duo{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:stretch}
+.viewer{background:var(--bg);color:#fff;border-radius:3px;display:flex;flex-direction:column}
+.tabs{display:flex;border-bottom:1px solid var(--rule)}
+.tabs button{flex:1;border:0;background:none;padding:14px;font:500 14px var(--sans);color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:#fff;border-color:var(--blue)}
+.log{padding:20px;font-size:16px;display:flex;flex-direction:column;gap:14px;flex:1}
+.log .who{font:500 13px var(--sans);color:var(--muted);margin-bottom:3px}
+.log code{font:400 13.500px var(--mono);background:#161624;padding:2px 6px;border-radius:3px;word-break:break-all}
+.log .tool{font:400 13.500px var(--mono);border:1px solid var(--rule);padding:9px 11px;border-radius:3px;display:flex;gap:9px;align-items:center}
+.sec{transition:background .25s,color .25s;padding:0 2px;border-radius:2px}
+.viewer[data-view=guest] .sec{background:var(--blue);color:#fff}
+.viewer .hide-guest{transition:background .25s,color .25s}
+.viewer[data-view=guest] .hide-guest{background:var(--blue);color:#fff}
+.note{padding:13px 20px;border-top:1px solid var(--rule);font:500 13px var(--sans);color:var(--muted)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fact{background:var(--bg);padding:22px;border-radius:3px}
+.fact h3{font-size:19px;letter-spacing:-.02em;margin-bottom:8px}
+.fact p{font-size:15px;color:var(--muted)}
+
+/* compare */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:15px 16px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font:500 14px var(--sans);color:var(--muted)}
+tbody th{font-weight:500}
+td.us,th.us{background:var(--blue);color:#fff;border-color:rgba(255,255,255,.3)}
+thead th.us{color:#fff}
+.yes{font-weight:500;color:#fff}
+.no{color:var(--muted)}
+.table-scroll{overflow-x:auto}
+
+/* limits + cta */
+.limits{background:var(--bg2);border-top:1px solid var(--rule-soft)}
+.limit-list{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
+.limit-list li{padding:18px 0;border-bottom:1px solid var(--rule);font-size:16px;color:var(--muted)}
+.limit-list b{color:#fff;font-weight:500}
+.tips{margin-top:16px;border:1px solid var(--rule);background:var(--panel);padding:26px}
+.tips-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:22px}
+.tips-head h3{font-size:24px}
+.tips-head p{color:var(--muted);font-size:15px;max-width:440px;justify-self:end}
+.tip-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tip{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--rule-soft);background:var(--bg);padding:14px;min-width:0}
+.qr{width:104px;height:104px;flex:none;border-radius:2px}
+.tip-body{min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.tip-body .k{font:500 14px var(--sans);color:#fff;display:flex;align-items:center;gap:8px}
+.tip-body .coins{font:500 13px var(--sans);color:var(--muted)}
+.tip-body code{font:400 12px var(--mono);color:var(--blue-soft);word-break:break-all;line-height:1.45}
+.pay{width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:0;border:1px solid var(--blue);border-radius:4px;background:var(--bg);color:#fff;box-shadow:0 0 80px rgba(47,63,255,.45)}
+.pay::backdrop{background:rgba(5,5,7,.8)}
+.pay-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--rule);font:500 15px var(--sans)}
+.pay-note{padding:18px 16px;color:var(--muted);font-size:15px}
+.pay-note:empty{display:none}
+#pay-form{background:#fff}
+.pay-done{padding:20px 16px 22px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.pay-done[hidden]{display:none}
+.pay-done p{color:var(--muted);font-size:15px}
+.pay-done textarea{width:100%;min-height:110px;padding:12px;background:var(--panel);color:#fff;border:1px solid var(--blue);border-radius:3px;font:400 13px/1.5 var(--mono);resize:none;word-break:break-all}
+.pay-small{font-size:13px}
+.pay-small a{color:var(--blue-soft)}
+.cta{background:var(--bg);color:#fff;position:relative;overflow:hidden;isolation:isolate;border-top:1px solid var(--rule-soft)}
+.cta::before{content:'';position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(circle,var(--blue) 2.600px,transparent 2.800px) 0 0/11px 11px,radial-gradient(circle,var(--blue) 2.600px,transparent 2.800px) 5.500px 5.500px/11px 11px;
+  -webkit-mask-image:linear-gradient(to left,#000,transparent 52%);mask-image:linear-gradient(to left,#000,transparent 52%)}
+.cta h2{font-size:clamp(36px,4.6vw,62px);max-width:620px}
+.cta p{margin-top:16px;color:var(--muted);max-width:460px;font-size:17px}
+.cta .terms{display:grid;gap:8px;max-width:460px;margin-top:30px}
+.cta .term{margin-top:0}
+footer{background:var(--bg);color:var(--muted);border-top:1px solid var(--rule-soft);padding:22px 0;font:500 14px var(--sans)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  section{padding:72px 0}
+  .nav nav{display:none}
+  .nav .btn{margin-left:auto}
+  .split{grid-template-columns:1fr;gap:16px}
+  .split p{justify-self:start}
+  .cards,.step-grid,.duo,.limit-list{grid-template-columns:1fr}
+  .card{min-height:0}
+  .step,.step + .step{padding:24px 0;border-right:0;border-bottom:1px solid var(--rule)}
+  .hero-copy{max-width:none}
+  .strip span:nth-child(n+3){display:none}
+  .join{position:static;margin:36px 0 0;width:max-content;max-width:100%}
+  .hero .wrap{padding-bottom:330px}
+  .cta::before{opacity:.35}
+}
+@media (max-width:900px){.tips-head{grid-template-columns:1fr;gap:10px}.tips-head p{justify-self:start}.tip-row{grid-template-columns:1fr}}
+@media (max-width:560px){.facts{grid-template-columns:1fr}.tips{padding:18px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="nav">
+      <a class="logo" href="#top" aria-label="Couch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/><path d="M4 12.500a1.700 1.700 0 0 1 3.400 0V15h9.200v-2.500a1.700 1.700 0 0 1 3.400 0V17H4z"/></svg>
+        Couch
+      </a>
+      <nav>
+        <a href="#control">Control</a>
+        <a href="#how">How it works</a>
+        <a href="#safety">Safety</a>
+        <a href="#compare">Compare</a>
+        <a href="#pricing">Pricing</a>
+        <a href="https://github.com/Rchudding/couch" rel="noopener">GitHub</a>
+      </nav>
+      <a class="btn solid" href="#start">Host a room</a>
+    </div>
+    <div class="strip">
+      <span><b class="tag">Always free</b> Multiplayer for AI coding</span>
+      <span>Peer to peer</span>
+      <span>Encrypted end to end</span>
+      <span>No account for guests</span>
+      <span>Up to 9 friends</span>
+    </div>
+
+    <div class="hero-copy" id="top">
+      <h1>Code with friends on one AI session</h1>
+      <p>Share your live session with a short code. Friends watch and suggest prompts. You decide what runs.</p>
+      <div class="hero-cta">
+        <a class="btn solid" href="#start">Host a room</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+    </div>
+
+    <div class="join" aria-label="Example join code">
+      <div><small>Join code</small><b id="code">tiger-lamp-42</b></div>
+      <button type="button" id="shuffle">Shuffle</button>
+    </div>
+    <button type="button" class="sound" id="sound" aria-pressed="true">Sound on</button>
+    <div class="tv" id="tv" hidden role="dialog" aria-label="Cushion Stack, a falling block game">
+      <canvas id="tv-game" width="252" height="420"></canvas>
+      <div class="tv-side">
+        <div>Score<b id="tv-score">0</b></div>
+        <div>Rows<b id="tv-rows">0</b></div>
+        <p>Arrow keys move and turn. Space drops. Fill a row to clear it. Esc goes back.</p>
+        <div class="tv-keys">
+          <button type="button" data-k="left">Left</button><button type="button" data-k="right">Right</button>
+          <button type="button" data-k="turn">Turn</button><button type="button" data-k="drop">Drop</button>
+        </div>
+        <button type="button" class="back" id="tv-back">Back to the couch</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="control">
+  <div class="wrap">
+    <div class="split reveal">
+      <h2>Everyone on the couch. One person holds the remote.</h2>
+      <p>Claude runs on the host's machine, on the host's own login. Guests join from their browser and never touch the host's files.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="panel">
+          <div class="k">Join code</div>
+          <div class="big">otter-maple-07</div>
+          <div class="cmd">couch join otter-maple-07</div>
+          <div class="people">
+            <div><span class="dot"></span>Ruben <i>host</i></div>
+            <div><span class="dot" style="background:#fff"></span>Sam</div>
+            <div><span class="dot" style="background:#8f93c9"></span>Kit <i>waiting</i></div>
+          </div>
+        </div>
+        <h3>A code, not a link</h3>
+        <p>Read three words down the phone. Joiners wait in a lobby and see nothing until you let them in.</p>
+      </article>
+      <article class="card reveal">
+        <div class="panel">
+          <div class="k"><span class="dot" style="background:#fff"></span>Sam suggests</div>
+          <div>Add a test for the empty cart, then run the suite.</div>
+          <div class="row"><span class="btn ghost">Pass</span><span class="btn solid">Send to Claude</span></div>
+        </div>
+        <h3>Prompts are suggestions</h3>
+        <p>A guest's prompt reaches Claude only when you send it. Trust a friend and theirs go straight in.</p>
+      </article>
+      <article class="card reveal">
+        <div class="panel">
+          <div class="k">Needs your say-so · from Sam's prompt</div>
+          <div><b style="font-weight:500">Claude wants to run a command</b></div>
+          <pre>npm test -- cart</pre>
+          <div class="row"><span class="btn ghost">Decline</span><span class="btn solid">Allow once</span></div>
+        </div>
+        <h3>Tools ask the host, only</h3>
+        <p>Every edit and every command asks you. A guest has no way to answer, trusted or not.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="steps" id="how">
+  <div class="wrap">
+    <div class="split reveal">
+      <div><span class="eyebrow">How it works</span><h2>Three commands and you are sharing</h2></div>
+      <p>No server to set up and nothing to sign in to. Each person gets a private app in their own browser.</p>
+    </div>
+    <div class="step-grid">
+      <div class="step reveal">
+        <span class="n">01</span>
+        <h3>Host a room</h3>
+        <p>Run it in the project folder you want to work in. Couch prints a join code.</p>
+        <div class="term"><code>couch host</code><button class="copy" type="button" data-copy="couch host">Copy</button></div>
+      </div>
+      <div class="step reveal">
+        <span class="n">02</span>
+        <h3>Friends join</h3>
+        <p>They type the code. You check their two safety words match yours, then let them in.</p>
+        <div class="term"><code>couch join tiger-lamp-42</code><button class="copy" type="button" data-copy="couch join tiger-lamp-42">Copy</button></div>
+      </div>
+      <div class="step reveal">
+        <span class="n">03</span>
+        <h3>Build together</h3>
+        <p>Everyone sees Claude work live. There is a side chat, reactions, and a typing light.</p>
+        <div class="term"><code>couch host --demo</code><button class="copy" type="button" data-copy="couch host --demo">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="safety" id="safety">
+  <div class="wrap">
+    <div class="split reveal">
+      <div><span class="eyebrow">Safety</span><h2>Your keys stay on your side of the room</h2></div>
+      <p>Secrets are stripped on the host's machine before anything is sent. Switch the view to see what a guest gets.</p>
+    </div>
+    <div class="duo">
+      <div class="viewer reveal" data-view="host" id="viewer">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-view="host">Host sees</button>
+          <button type="button" role="tab" aria-selected="false" data-view="guest">Guest sees</button>
+        </div>
+        <div class="log">
+          <div><div class="who">Claude</div>I found the key in your settings file: <code>API_KEY=<span class="sec" data-secret="sk-live-9f2c81a7d04be6">sk-live-9f2c81a7d04be6</span></code></div>
+          <div class="tool"><span class="dot"></span>Read&nbsp; <span>.env</span></div>
+          <div><div class="who">Output</div><code class="hide-guest" data-hidden="[hidden: this file usually holds secrets]" data-shown="DATABASE_URL=postgres://app:hunter2@db/shop">DATABASE_URL=postgres://app:hunter2@db/shop</code></div>
+          <div><div class="who">Folder</div><code class="sec" data-secret="C:\Users\ruben\shop">C:\Users\ruben\shop</code></div>
+        </div>
+        <div class="note" id="view-note">The host always sees the original.</div>
+      </div>
+      <div class="facts reveal">
+        <div class="fact"><h3>No server in the middle</h3><p>Friends connect straight to you. The link is encrypted end to end, so no relay can read your session.</p></div>
+        <div class="fact"><h3>Nothing to forge</h3><p>A guest can send five kinds of message. None of them approves a tool, so there is no approval to fake.</p></div>
+        <div class="fact"><h3>Safety words</h3><p>Both screens show the same two words. If they differ, someone is in the middle. Do not let them in.</p></div>
+        <div class="fact"><h3>Locked local app</h3><p>Your screen answers only to your own browser, with a secret made fresh each time you start.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="split reveal">
+      <div><span class="eyebrow">Compare</span><h2>What other ways of sharing leave out</h2></div>
+      <p>Most tools get either the easy join or the safe join. Couch is built to have both, with two gates instead of one.</p>
+    </div>
+    <div class="table-scroll reveal">
+      <table>
+        <thead><tr><th></th><th>Read-only share links</th><th>Relay-based sharing</th><th>Password pairing tools</th><th class="us">Couch</th></tr></thead>
+        <tbody>
+          <tr><th>Live, as it happens</th><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="us yes">Yes</td></tr>
+          <tr><th>Nobody in the middle can read it</th><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td><td class="us yes">Yes</td></tr>
+          <tr><th>Join with one short code</th><td class="no">Link</td><td class="no">Link</td><td class="no">Codes both ways</td><td class="us yes">Yes</td></tr>
+          <tr><th>Host approves each guest prompt</th><td class="no">No prompts</td><td class="no">No</td><td class="yes">Yes</td><td class="us yes">Yes</td></tr>
+          <tr><th>Only the host approves tools</th><td class="no">No tools</td><td class="yes">Yes</td><td class="no">Off by default</td><td class="us yes">Always</td></tr>
+          <tr><th>Secrets removed for guests</th><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="us yes">Yes</td></tr>
+          <tr><th>Guests need an AI account</th><td class="no">Yes</td><td class="no">Often</td><td class="yes">No</td><td class="us yes">No</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="limits">
+  <div class="wrap">
+    <div class="split reveal">
+      <div><span class="eyebrow">Straight talk</span><h2>What it does not do yet</h2></div>
+      <p>Couch is an early build. These are the edges you should know about before you share a room.</p>
+    </div>
+    <ul class="limit-list reveal">
+      <li><b>Short codes can be guessed.</b> The lobby and the safety words are the real lock. Use them.</li>
+      <li><b>Redaction catches known shapes.</b> It cannot spot a secret that looks like an ordinary word.</li>
+      <li><b>It starts its own session.</b> It does not attach to a terminal session that is already running.</li>
+      <li><b>Guests need Node and the couch command.</b> There is no join-by-link in the browser yet.</li>
+      <li><b>Some networks block peer to peer.</b> There is no relay fallback, by design.</li>
+      <li><b>Your saved allow rules still apply.</b> A tool you have allowed for good will not ask again.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="split reveal">
+      <h2>Always free. Chip in if you like it.</h2>
+      <p>Couch is free and stays free, in rooms of up to ten. If it earns a place in your week, a licence is how you chip in, and it is what keeps the updates coming. Only the host ever needs one.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="panel">
+          <div class="k">Free</div>
+          <div class="big">$0</div>
+          <div class="people">
+            <div><span class="dot"></span>The whole room, any size up to ten</div>
+            <div><span class="dot"></span>Session spend total</div>
+            <div><span class="dot"></span>A small reminder, shown to the host only</div>
+          </div>
+        </div>
+        <h3>Try it for as long as you like</h3>
+        <p>Nothing is locked and nothing runs out. Safety is never part of a paid licence.</p>
+      </article>
+      <article class="card reveal">
+        <div class="panel">
+          <div class="k">Couch</div>
+          <div class="big">$5 once</div>
+          <div class="people">
+            <div><span class="dot"></span>Made for rooms of 3</div>
+            <div><span class="dot"></span>Cost of each prompt</div>
+            <div><span class="dot"></span>Who spent what, and a budget warning</div>
+          </div>
+          <div class="row"><a class="btn solid" href="https://buy.stripe.com/14A8wJb2K0Kbdzi6M84Vy00" rel="noopener" data-buy="couch">Get Couch</a></div>
+        </div>
+        <h3>One of you buys it</h3>
+        <p>A one-off payment for the host. No subscription and no account.</p>
+      </article>
+      <article class="card reveal">
+        <div class="panel">
+          <div class="k">Big Couch</div>
+          <div class="big">$15 once</div>
+          <div class="people">
+            <div><span class="dot"></span>Made for rooms of up to 10</div>
+            <div><span class="dot"></span>Everything in Couch</div>
+            <div><span class="dot"></span>No reminder in bigger rooms</div>
+          </div>
+          <div class="row"><a class="btn solid" href="https://buy.stripe.com/aFa9ANeeW3Wnan6fiE4Vy01" rel="noopener" data-buy="big">Get Big Couch</a></div>
+        </div>
+        <h3>For the whole team</h3>
+        <p>Your licence key is shown straight after payment. Add it with <code>couch activate</code>.</p>
+      </article>
+    </div>
+    <div class="tips reveal" id="tip">
+      <div class="tips-head">
+        <h3>Or tip in crypto</h3>
+        <p>No licence comes with a tip, just thanks. Send only on the network named, and check the address before you send. Crypto cannot be sent back.</p>
+      </div>
+      <div class="tip-row">
+      <div class="tip">
+        <svg class="qr" viewBox="-2 -2 33 33" role="img" aria-label="QR code for the Ethereum address" shape-rendering="crispEdges"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path fill="#050507" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM18 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM17 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM15 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM21 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM0 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM0 19h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM17 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM8 21h1v1h-1zM16 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM15 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM25 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM26 28h1v1h-1z"/></svg>
+        <div class="tip-body">
+          <div class="k"><span class="dot"></span>Ethereum</div>
+          <div class="coins">ETH or USDC</div>
+          <code>0xa39cf7fde08e449aa6a7975790556299674bbb84</code>
+          <button class="copy" type="button" data-copy="0xa39cf7fde08e449aa6a7975790556299674bbb84">Copy address</button>
+        </div>
+      </div>
+      <div class="tip">
+        <svg class="qr" viewBox="-2 -2 37 37" role="img" aria-label="QR code for the Bitcoin address" shape-rendering="crispEdges"><rect x="-2" y="-2" width="37" height="37" fill="#fff"/><path fill="#050507" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM11 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM22 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM21 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM0 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM30 9h1v1h-1zM31 9h1v1h-1zM32 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM11 11h1v1h-1zM15 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM30 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM5 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM32 13h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM22 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM2 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM16 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM15 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM0 19h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM1 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM3 23h1v1h-1zM8 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM32 23h1v1h-1zM0 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM16 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM30 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM15 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM27 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM17 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1z"/></svg>
+        <div class="tip-body">
+          <div class="k"><span class="dot"></span>Bitcoin</div>
+          <div class="coins">BTC</div>
+          <code>bc1pdzgv3p26h0qnkjgn7ecssahh33fw492pry7dav0adyv553g4umush5p5zh</code>
+          <button class="copy" type="button" data-copy="bc1pdzgv3p26h0qnkjgn7ecssahh33fw492pry7dav0adyv553g4umush5p5zh">Copy address</button>
+        </div>
+      </div>
+      <div class="tip">
+        <svg class="qr" viewBox="-2 -2 37 37" role="img" aria-label="QR code for the Solana address" shape-rendering="crispEdges"><rect x="-2" y="-2" width="37" height="37" fill="#fff"/><path fill="#050507" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM24 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM22 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM15 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM27 9h1v1h-1zM28 9h1v1h-1zM32 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM1 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM20 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM28 11h1v1h-1zM31 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM28 12h1v1h-1zM31 12h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM1 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM28 14h1v1h-1zM31 14h1v1h-1zM32 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM0 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM13 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM26 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM23 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM30 19h1v1h-1zM0 20h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM28 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM26 22h1v1h-1zM30 22h1v1h-1zM0 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM19 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM32 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM13 29h1v1h-1zM17 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM16 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM30 31h1v1h-1zM31 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM16 32h1v1h-1zM18 32h1v1h-1zM21 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM31 32h1v1h-1z"/></svg>
+        <div class="tip-body">
+          <div class="k"><span class="dot"></span>Solana</div>
+          <div class="coins">SOL or USDC</div>
+          <code>8ZY43BGfQ5o5fCtXJ8TWANSUm8Ah19GTTD1S71BztAv2</code>
+          <button class="copy" type="button" data-copy="8ZY43BGfQ5o5fCtXJ8TWANSUm8Ah19GTTD1S71BztAv2">Copy address</button>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="start">
+  <div class="wrap reveal">
+    <h2>Pull up a seat</h2>
+    <p>You need Node 20 or newer and git. Get the code from <a href="https://github.com/Rchudding/couch" rel="noopener">GitHub</a>, build it once, then host from any project. Try it first with the demo stand-in, which uses none of your Claude usage.</p>
+    <div class="terms">
+      <div class="term"><code>git clone https://github.com/Rchudding/couch</code><button class="copy" type="button" data-copy="git clone https://github.com/Rchudding/couch">Copy</button></div>
+      <div class="term"><code>cd couch</code><button class="copy" type="button" data-copy="cd couch">Copy</button></div>
+      <div class="term"><code>npm install</code><button class="copy" type="button" data-copy="npm install">Copy</button></div>
+      <div class="term"><code>npm run build</code><button class="copy" type="button" data-copy="npm run build">Copy</button></div>
+      <div class="term"><code>npm link</code><button class="copy" type="button" data-copy="npm link">Copy</button></div>
+      <div class="term"><code>couch host --demo</code><button class="copy" type="button" data-copy="couch host --demo">Copy</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog class="pay" id="pay" aria-labelledby="pay-title">
+  <div class="pay-head"><b id="pay-title">Couch</b><button class="copy" type="button" id="pay-close">Close</button></div>
+  <p class="pay-note" id="pay-note">Loading the payment form.</p>
+  <div id="pay-form"></div>
+  <div class="pay-done" id="pay-done" hidden>
+    <h3>Thank you. Here is your key.</h3>
+    <p>Copy it, then run <code>couch activate</code> followed by the key on the computer you host from. Your friends never need one.</p>
+    <textarea id="pay-key" readonly aria-label="Your licence key"></textarea>
+    <button class="btn solid" type="button" id="pay-copy">Copy key</button>
+    <p class="pay-small">Lost it later? <a id="pay-link" rel="noopener">This page</a> always shows the same key, so save its address.</p>
+  </div>
+</dialog>
+
+<footer><div class="wrap"><span>Couch 0.1.0 · © 2026 Ruben Dunning. All rights reserved. · <a href="https://github.com/Rchudding/couch" rel="noopener">Source on GitHub</a></span><span>The host approves every guest, every prompt and every tool.</span></div></footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- halftone hero: a real lit sofa, printed as dots, lit from the pointer ----------
+  // Two passes on the graphics card. First a small picture of a sofa in a room is worked out
+  // from its shape, with true shading and soft shadows from a lamp that follows the pointer.
+  // Then that picture is printed as a 45 degree dot screen at full sharpness.
+  const canvas = document.getElementById('dots');
+  const hero = canvas.parentElement;
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+
+  const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+
+  const SCENE = `
+precision highp float;
+uniform vec2 uRes;      // size of this small picture
+uniform vec2 uCentre;   // where the sofa sits, as a share of the picture
+uniform float uScale;   // how big the sofa is, as a share of the width
+uniform vec3 uLight;    // the lamp
+uniform float uShift;   // a small sideways move of the eye
+uniform float uSquash;  // how far the sofa is pressed down, for the bounce
+uniform float uCam;     // 0 is the usual view, 1 is the view from the seat, facing the telly
+uniform vec4 uGuy;      // the visitor: where he is, how seated, his stride, and whether he is here
+
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+float box(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
+float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+
+float sofa(vec3 p){
+  float d=box(p-vec3(0.,.27,-.02),vec3(1.08,.11,.46),.04);
+  d=min(d,box(p-vec3(0.,.62,-.47),vec3(1.08,.40,.08),.06));
+  vec3 q=p;q.x=abs(q.x);
+  d=smin(d,box(q-vec3(1.19,.47,-.02),vec3(.13,.31,.50),.12),.03);
+  vec3 s=p-vec3(0.,.47,.06);s.x-=.70*clamp(floor(s.x/.70+.5),-1.,1.);
+  float seat=box(s,vec3(.335,.10,.42),.085);
+  seat-=.012*cos(s.x*4.2)*cos(s.z*3.4);
+  vec3 b=p-vec3(0.,.86,-.30);b.x-=.70*clamp(floor(b.x/.70+.5),-1.,1.);
+  b.yz=rot(-.16)*b.yz;
+  float back=box(b,vec3(.335,.27,.10),.095);
+  back-=.014*cos(b.x*4.2)*cos(b.y*5.0);
+  d=smin(d,seat,.02);
+  d=smin(d,back,.02);
+  return d;
+}
+float legs(vec3 p){vec3 q=p;q.x=abs(q.x);q.z=abs(q.z+.02);return box(q-vec3(1.0,.08,.38),vec3(.035,.09,.035),.01);}
+
+float cap(vec3 p,vec3 a,vec3 b,float r){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-r;}
+float guy(vec3 p){
+  float x=uGuy.x,s=uGuy.y,sw=(1.-s)*.24;
+  vec3 P=mix(vec3(x,.90,.86),vec3(x,.69-uSquash*.4,.16),s);
+  float far=length(p-P-vec3(0.,.2,.2));
+  if(far>1.35) return far-1.2;
+  vec3 C=P+mix(vec3(-.03,.44,0.),vec3(0.,.42,-.15),s);
+  float d=cap(p,P,C,.165);
+  vec3 wd=mix(vec3(0.,0.,.15),vec3(.15,0.,0.),s);
+  d=smin(d,cap(p,C+vec3(0.,.07,0.)-wd,C+vec3(0.,.07,0.)+wd,.085),.05);
+  d=smin(d,length(p-C-vec3(0.,.27,.02))-.12,.02);
+  for(int i=0;i<2;i++){
+    float side=i==0?-1.:1.;
+    float ph=uGuy.z+(i==0?0.:3.14159);
+    vec3 off=mix(vec3(0.,0.,.10*side),vec3(.11*side,0.,0.),s);
+    vec3 h=P+off;
+    vec3 fs=vec3(x+sw*sin(ph),.06+.09*max(cos(ph),0.)*(1.-s),.86+.10*side);
+    vec3 f=mix(fs,vec3(x+.12*side,.06,.72),s);
+    vec3 k=mix((h+fs)*.5+vec3(-.08,0.,0.),vec3(x+.11*side,.635,.63),s);
+    d=smin(d,cap(p,h,k,.08),.03);
+    d=min(d,cap(p,k,f,.065));
+    vec3 sh=C+vec3(0.,.07,0.)+off*1.75;
+    float as=-sw*sin(ph);
+    vec3 el=mix(sh+vec3(as*.5,-.25,0.),sh+vec3(.03*side,-.24,.07),s);
+    vec3 hand=mix(el+vec3(as*.5-.04,-.22,0.),vec3(x+.14*side,.745,.40),s);
+    d=smin(d,cap(p,sh,el,.055),.02);
+    d=min(d,cap(p,el,hand,.048));
+  }
+  return d;
+}
+
+vec2 map(vec3 p){
+  vec2 r=vec2(p.y,0.);
+  float w=p.z+1.35; if(w<r.x) r=vec2(w,1.);
+  float k=1.-uSquash;
+  float s=sofa(vec3(p.x,(p.y-.17)/k+.17,p.z))*min(k,1.);  if(s<r.x) r=vec2(s,2.);
+  float l=legs(p);  if(l<r.x) r=vec2(l,3.);
+  if(uGuy.w>.5){float g=guy(p); if(g<r.x) r=vec2(g,4.);}
+  if(uCam>.01){
+    float tv=min(box(p-vec3(0.,1.02,5.6),vec3(1.05,.80,.07),.03),box(p-vec3(0.,.12,5.6),vec3(.5,.12,.2),.02));
+    if(tv<r.x) r=vec2(tv,5.);
+  }
+  return r;
+}
+vec3 normal(vec3 p){
+  vec2 e=vec2(.0015,0.);
+  return normalize(vec3(map(p+e.xyy).x-map(p-e.xyy).x,map(p+e.yxy).x-map(p-e.yxy).x,map(p+e.yyx).x-map(p-e.yyx).x));
+}
+float shadow(vec3 ro,vec3 rd,float far){
+  float res=1.,t=.03;
+  for(int i=0;i<32;i++){
+    float h=map(ro+rd*t).x;
+    res=min(res,9.*h/t);
+    t+=clamp(h,.02,.25);
+    if(res<.004||t>far) break;
+  }
+  return clamp(res,0.,1.);
+}
+float occlusion(vec3 p,vec3 n){
+  float o=0.,s=1.;
+  for(int i=1;i<=5;i++){float h=.05*float(i);o+=(h-map(p+n*h).x)*s;s*=.6;}
+  return clamp(1.-2.2*o,0.,1.);
+}
+
+void main(){
+  vec2 px=(gl_FragCoord.xy-uCentre*uRes)/(uScale*uRes.x);
+  float cm=uCam*uCam*(3.-2.*uCam);
+  vec3 ro=mix(vec3(2.05+uShift,1.42,4.3),vec3(0.,1.34,.36),cm);
+  vec3 ta=mix(vec3(0.,.56,-.05),vec3(0.,1.0,5.6),cm);
+  vec3 f=normalize(ta-ro),r=normalize(cross(f,vec3(0.,1.,0.))),u=cross(r,f);
+  vec3 rd=normalize(f*2.75+r*px.x+u*px.y);
+
+  float t=0.,m=-1.;
+  for(int i=0;i<90;i++){
+    vec2 h=map(ro+rd*t);
+    if(h.x<.0012*t){m=h.y;break;}
+    t+=h.x;
+    if(t>14.) break;
+  }
+  float lum=0.;
+  if(m>-.5){
+    vec3 p=ro+rd*t,n=normal(p);
+    vec3 L=uLight-p;float dist=length(L);L/=dist;
+    float diff=max(dot(n,L),0.);
+    float wrap=max((dot(n,L)+.35)/1.35,0.);
+    float sh=shadow(p+n*.004,L,dist);
+    float ao=occlusion(p,n);
+    float fall=1./(1.+.16*dist*dist);
+    float alb=m<.5?.25:m<1.5?.19:m<2.5?.66:m<3.5?.12:m<4.5?.95:.16;
+    float key=mix(diff,wrap,m>1.5&&m<2.5?.3:0.)*sh*fall*3.4;
+    float fill=.05*max(dot(n,normalize(vec3(-.6,.7,.5))),0.);
+    float sheen=m>1.5&&m<2.5?.10*pow(1.-max(dot(n,-rd),0.),3.)*sh:0.;
+    lum=alb*(key+fill+.02)*ao+sheen;
+    lum*=1.-smoothstep(5.,13.,t);
+    if(m>4.5&&p.z<5.54&&abs(p.x)<.97&&abs(p.y-1.02)<.72) lum=.5*cm;
+  }
+  lum=clamp(lum,0.,1.);lum=lum*lum*(3.-2.*lum)*.35+lum*.65;
+  gl_FragColor=vec4(vec3(lum),1.);
+}`;
+
+  const PRINT = `
+precision highp float;
+uniform sampler2D uScene;
+uniform vec2 uRes;      // full size in real pixels
+uniform float uCell;    // spacing of the dot screen in real pixels
+uniform vec2 uMouse;    // pointer in real pixels, y up; far away when absent
+uniform float uWide;    // 1 on wide screens, 0 on phones
+uniform float uLens;    // size of the swell round the pointer
+uniform float uGame;    // 1 while the game is on, when no words need protecting
+uniform vec3 uRipple;   // where a click landed, and how far its ring has spread
+
+void main(){
+  const float A=.70710678;
+  vec2 p=gl_FragCoord.xy;
+  vec2 q=vec2(A*(p.x+p.y),A*(p.y-p.x))/uCell;
+  vec2 cell=floor(q)+.5;
+  vec2 c=vec2(A*(cell.x-cell.y),A*(cell.x+cell.y))*uCell;
+  vec2 uv=c/uRes;
+  float lum=texture2D(uScene,clamp(uv,0.,1.)).r;
+
+  // keep the words readable: quieter behind the headline and the top bar
+  float calm=mix(
+    smoothstep(.40,.80,1.-uv.y)*.92+.08,
+    smoothstep(.26,.60,uv.x)*.88+.12,
+    uWide);
+  calm*=mix(1.,smoothstep(1.,.86,uv.y)*.75+.25,uWide);
+  calm*=smoothstep(0.,mix(.04,.14,uWide),uv.y);
+  calm*=1.-.35*smoothstep(.55,1.05,length((uv-vec2(.62,.45))*vec2(1.,1.25)));
+  lum*=mix(calm,1.,uGame);
+
+  // dots swell a little under the pointer
+  float d=length(c-uMouse)/uLens;
+  lum+=.22*exp(-d*d);
+  float ring=(length(c-uRipple.xy)-uRipple.z)/(uLens*.35);
+  lum+=.4*exp(-ring*ring)*step(0.,uRipple.z)*exp(-uRipple.z/(uLens*6.));
+
+  float r=.66*sqrt(clamp(lum,0.,1.));
+  float aa=.9/uCell;
+  float ink=smoothstep(r+aa,r-aa,length(q-cell))*step(.05,r);
+  vec3 paper=vec3(.0196,.0196,.0275);
+  vec3 blue=vec3(.184,.247,1.);
+  blue=mix(blue,vec3(.42,.47,1.),smoothstep(.72,1.,lum)*.55);
+  gl_FragColor=vec4(mix(paper,blue,ink),1.);
+}`;
+
+  function program(fragment) {
+    const make = (type, src) => {
+      const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      return s;
+    };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, make(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, make(gl.FRAGMENT_SHADER, fragment));
+    gl.bindAttribLocation(prog, 0, 'p');
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    const u = {};
+    const n = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < n; i++) { const name = gl.getActiveUniform(prog, i).name; u[name] = gl.getUniformLocation(prog, name); }
+    return { prog, u };
+  }
+
+  let scene, print, target, tex, sw = 0, sh = 0, W = 0, H = 0, dpr = 1;
+  let visible = true, raf = 0, dirty = true, last = 0;
+  // Where the pointer is, where the lamp has eased to, and whether a pointer is over the hero.
+  const aim = { x: 0.62, y: 0.3 }, lamp = { x: 0.62, y: 0.3 }, mouse = { x: -1e5, y: -1e5 };
+  let hovering = false;
+  const view = { x: 0, y: 0, s: 1 };   // where the sofa sits on screen, for telling what was clicked
+  // The hidden bit: press the sofa and it bounces, with a ring through the dots.
+  const press = { x: 0, y: 0, at: -1e9, count: 0 };
+  const pressAge = (t) => (t - press.at) / 1000;
+  // Sounds, all made on the spot with no files. Nothing plays until the picture is clicked.
+  let ac = null, out = null, soundOn = localStorage.getItem('couch-sound') !== 'off';
+  const soundBtn = document.getElementById('sound');
+  function showSound() { soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off'; soundBtn.setAttribute('aria-pressed', String(soundOn)); }
+  showSound();
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn; localStorage.setItem('couch-sound', soundOn ? 'on' : 'off'); showSound();
+    if (out) out.gain.setTargetAtTime(soundOn ? 0.5 : 0, ac.currentTime, 0.02);
+  });
+  function audio() {
+    if (!soundOn) return null;
+    try {
+      if (!ac) {
+        ac = new (window.AudioContext || window.webkitAudioContext)();
+        out = ac.createGain(); out.gain.value = 0.5; out.connect(ac.destination);
+        // A soft echo, so each note trails off like a ring on water.
+        const delay = ac.createDelay(1), back = ac.createGain(), tone = ac.createBiquadFilter();
+        delay.delayTime.value = 0.21; back.gain.value = 0.42; tone.type = 'lowpass'; tone.frequency.value = 2400;
+        out.echo = ac.createGain(); out.echo.gain.value = 0.55;
+        out.echo.connect(delay); delay.connect(tone); tone.connect(back); back.connect(delay); tone.connect(out);
+      }
+      if (ac.state === 'suspended') ac.resume();
+      return ac;
+    } catch { return null; }
+  }
+  function beep(freq, at, { to = freq, dur = 0.6, vol = 0.2, type = 'sine', echo = true, glide = dur * 0.7 } = {}) {
+    const a = audio(); if (!a) return;
+    const t = a.currentTime + at, osc = a.createOscillator(), g = a.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, t);
+    if (to !== freq) osc.frequency.exponentialRampToValueAtTime(to, t + glide);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g); g.connect(out); if (echo) g.connect(out.echo);
+    osc.start(t); osc.stop(t + dur + 0.05);
+  }
+  // Each click plays the next note of Korobeiniki, a Russian folk tune from the 1860s that is
+  // out of copyright. Keep clicking and the whole tune comes out.
+  const N = { A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880 };
+  const TUNE = ('E5 B4 C5 D5 C5 B4 A4 A4 C5 E5 D5 C5 B4 C5 D5 E5 C5 A4 A4 ' +
+    'D5 F5 A5 G5 F5 E5 C5 E5 D5 C5 B4 B4 C5 D5 E5 C5 A4 A4').split(' ').map((n) => N[n]);
+  function rippleSound(n) {
+    const f = TUNE[(n - 1) % TUNE.length];
+    beep(f * 1.5, 0, { to: f, dur: 0.75, vol: 0.2, glide: 0.06 });
+    beep(f * 2, 0.02, { dur: 0.45, vol: 0.05, type: 'triangle' });
+  }
+  function walkInSound() {
+    for (let i = 0; i < 7; i++) beep(190 - i * 4, 0.18 + i * 0.355, { to: 85, dur: 0.11, vol: 0.16, echo: false });
+  }
+  function sitSound() {
+    beep(130, 0, { to: 48, dur: 0.32, vol: 0.4, echo: false });
+    [523.25, 659.25, 783.99, 987.77].forEach((f, i) => beep(f, 0.08 + i * 0.07, { dur: 1.7, vol: 0.07 }));
+  }
+
+  // Press it five times and someone walks in and takes a seat.
+  const guy = { at: 0, on: false, sat: false, pokes: 0 };
+  const cam = { v: 0, to: 0 };
+
+  function setup() {
+    scene = program(SCENE); print = program(PRINT);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    tex = gl.createTexture(); target = gl.createFramebuffer();
+  }
+
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = hero.clientWidth, h = hero.clientHeight;
+    W = canvas.width = Math.max(2, Math.round(w * dpr));
+    H = canvas.height = Math.max(2, Math.round(h * dpr));
+    // The sofa picture is small: the dots hide the difference and it keeps weak machines smooth.
+    const k = Math.min(1, 620 / Math.max(w, h));
+    sw = Math.max(2, Math.round(w * k)); sh = Math.max(2, Math.round(h * k));
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, sw, sh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+    dirty = true; draw(performance.now());
+  }
+
+  function draw(t) {
+    const w = hero.clientWidth, h = hero.clientHeight, wide = w > 900;
+    // With no pointer over it, the lamp drifts in a slow small circle so the picture breathes.
+    if (!hovering && !reduce) { aim.x = 0.62 + 0.16 * Math.sin(t / 5200); aim.y = 0.3 + 0.07 * Math.cos(t / 6900); }
+    const ease = reduce ? 1 : 0.075;
+    lamp.x += (aim.x - lamp.x) * ease; lamp.y += (aim.y - lamp.y) * ease;
+
+    cam.v += (cam.to - cam.v) * (reduce ? 1 : 0.055);
+    if (Math.abs(cam.to - cam.v) < 0.002) cam.v = cam.to;
+    const cv = cam.v * cam.v * (3 - 2 * cam.v);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target);
+    gl.viewport(0, 0, sw, sh);
+    gl.useProgram(scene.prog);
+    gl.uniform2f(scene.u.uRes, sw, sh);
+    const cx = wide ? 0.69 : 0.5, cy = wide ? 0.4 : 170 / h;
+    const sc = wide ? Math.min(0.33, 0.56 * h / w) : Math.min(0.5, 240 / w);
+    const tvScale = Math.min(w * 0.9, 620) / w;      // the telly fills the middle while the game is on
+    gl.uniform2f(scene.u.uCentre, cx + (0.5 - cx) * cv, cy + (0.5 - cy) * cv);
+    gl.uniform1f(scene.u.uScale, sc + (tvScale - sc) * cv);
+    gl.uniform1f(scene.u.uCam, cam.v);
+    view.x = cx * w; view.y = h - cy * h; view.s = sc * w;
+    gl.uniform3f(scene.u.uLight, -3.4 + 6.8 * lamp.x, 3.7 - 2.5 * lamp.y, 2.7);
+    gl.uniform1f(scene.u.uShift, (lamp.x - 0.5) * 0.3);
+    if (guy.on) {
+      const g = reduce ? 9 : (t - guy.at) / 1000;
+      const walk = Math.min(g / 2.6, 1);
+      const sit = Math.max(0, Math.min(1, (g - 2.6) / 0.8));
+      if (g > 3.2 && !guy.sat) {
+        guy.sat = true;
+        document.getElementById('code').textContent = 'sofa-so-good-05';
+        document.querySelector('.join small').textContent = 'You found it';
+        if (!reduce) { press.at = t; press.x = w * (wide ? 0.69 : 0.5); press.y = h - (wide ? 0.4 * h : 170); }
+        sitSound();
+      }
+      gl.uniform4f(scene.u.uGuy, 3.3 * (1 - walk), sit * sit * (3 - 2 * sit), walk * 23, 1);
+    } else {
+      gl.uniform4f(scene.u.uGuy, 9, 0, 0, 0);
+    }
+    const age = pressAge(t);
+    gl.uniform1f(scene.u.uSquash, age < 1.8 ? 0.13 * Math.exp(-3.6 * age) * Math.cos(17 * age) : 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, W, H);
+    gl.useProgram(print.prog);
+    gl.uniform1i(print.u.uScene, 0);
+    gl.uniform2f(print.u.uRes, W, H);
+    gl.uniform1f(print.u.uCell, (wide ? 5.6 : 4.6) * dpr);
+    gl.uniform2f(print.u.uMouse, mouse.x * dpr, H - mouse.y * dpr);
+    gl.uniform1f(print.u.uWide, wide ? 1 : 0);
+    gl.uniform1f(print.u.uLens, 120 * dpr);
+    gl.uniform1f(print.u.uGame, cv);
+    gl.uniform3f(print.u.uRipple, press.x * dpr, H - press.y * dpr, age < 2.2 ? age * 620 * dpr : -1);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  function loop(t) {
+    raf = 0;
+    if (!visible) return;
+    const moving = Math.abs(aim.x - lamp.x) + Math.abs(aim.y - lamp.y) > 0.0008;
+    // The slow drift only needs a few frames a second. A moving pointer gets every frame.
+    if (dirty || moving || hovering || pressAge(t) < 2.3 || (guy.on && t - guy.at < 4000) || cam.v !== cam.to || t - last > 50) { draw(t); last = t; dirty = false; }
+    raf = requestAnimationFrame(loop);
+  }
+  function start() { if (!raf && !reduce && visible) raf = requestAnimationFrame(loop); }
+
+  let ok = !!gl;
+  if (ok) { try { setup(); } catch (err) { ok = false; console.warn(err); } }
+  if (!ok) {
+    hero.classList.add('no-gl');
+  } else {
+    new ResizeObserver(size).observe(hero);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(hero);
+    hero.addEventListener('pointermove', (e) => {
+      const b = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top;
+      aim.x = mouse.x / b.width; aim.y = mouse.y / b.height; hovering = true;
+      if (reduce) draw(0);
+    });
+    hero.addEventListener('pointerleave', () => { hovering = false; mouse.x = mouse.y = -1e5; if (reduce) draw(0); });
+    hero.addEventListener('click', (e) => {
+      if (cam.to === 1 || e.target.closest('a,button,.join,.strip,nav,.tv')) return;
+      const b = canvas.getBoundingClientRect();
+      press.x = e.clientX - b.left; press.y = e.clientY - b.top; press.count++;
+      if (!reduce) press.at = performance.now();
+      rippleSound(press.count);
+      if (press.count === 5 && !guy.on) { guy.on = true; guy.at = performance.now(); if (reduce) draw(0); else walkInSound(); }
+      // Two ways to the telly: poke the seated guy five times, or play the whole tune through.
+      const onGuy = guy.sat && Math.abs(press.x - (view.x - 0.1 * view.s)) < 0.3 * view.s
+        && press.y > view.y - 0.6 * view.s && press.y < view.y + 0.5 * view.s;
+      if (onGuy) guy.pokes++;
+      if ((onGuy && guy.pokes === 5) || (guy.sat && press.count === TUNE.length)) openTv();
+    });
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; });
+    canvas.addEventListener('webglcontextrestored', () => { setup(); size(); start(); });
+    size(); start();
+  }
+
+  // ---------- the telly: a falling block game, played from the seat ----------
+  const tv = document.getElementById('tv'), board = document.getElementById('tv-game'), bx = board.getContext('2d');
+  const COLS = 9, ROWS = 15, CELL = 28;
+  const SHAPES = [
+    [[1, 1, 1]], [[1, 0], [1, 1]], [[1, 1], [1, 1]], [[0, 1, 0], [1, 1, 1]], [[0, 1, 1], [1, 1, 0]],
+    [[1, 1, 0], [0, 1, 1]], [[1, 0, 0], [1, 1, 1]], [[0, 0, 1], [1, 1, 1]], [[1, 1, 1, 1]], [[1, 0, 1], [1, 1, 1]],
+  ];
+  const INKS = ['#2f3fff', '#96a0ff', '#f5f6ff', '#5b68ff'];
+  let grid, piece, score, rows, over, fallMs, acc, lastT, gameRaf = 0;
+  const turned = (m) => m[0].map((_, i) => m.map((r) => r[i]).reverse());
+  const fits = (m, x, y) => m.every((r, j) => r.every((c, i) => !c || (x + i >= 0 && x + i < COLS && y + j < ROWS && (y + j < 0 || !grid[y + j][x + i]))));
+  function spawn() {
+    const m = SHAPES[Math.floor(Math.random() * SHAPES.length)];
+    piece = { m, x: Math.floor((COLS - m[0].length) / 2), y: 0, ink: 1 + Math.floor(Math.random() * INKS.length) };
+    if (!fits(piece.m, piece.x, piece.y)) { over = true; beep(220, 0, { to: 70, dur: 0.6, vol: 0.25 }); }
+  }
+  function newGame() {
+    grid = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+    score = 0; rows = 0; over = false; fallMs = 650; acc = 0; spawn(); show();
+  }
+  function land() {
+    piece.m.forEach((r, j) => r.forEach((c, i) => { if (c && piece.y + j >= 0) grid[piece.y + j][piece.x + i] = piece.ink; }));
+    const kept = grid.filter((r) => r.some((c) => !c)), n = ROWS - kept.length;
+    if (n) {
+      grid = [...Array.from({ length: n }, () => Array(COLS).fill(0)), ...kept];
+      rows += n; score += [0, 10, 30, 60, 100][n] * (1 + Math.floor(rows / 8)); fallMs = Math.max(140, 650 - rows * 18);
+      for (let i = 0; i <= n; i++) beep(523.25 * Math.pow(1.26, i), i * 0.07, { dur: 0.4, vol: 0.14 });
+    } else beep(150, 0, { to: 90, dur: 0.09, vol: 0.14, echo: false });
+    spawn();
+  }
+  function act(k) {
+    if (over) { if (k === 'drop' || k === 'turn') newGame(); return; }
+    if (k === 'left' && fits(piece.m, piece.x - 1, piece.y)) piece.x--;
+    if (k === 'right' && fits(piece.m, piece.x + 1, piece.y)) piece.x++;
+    if (k === 'turn') { const m = turned(piece.m); for (const dx of [0, -1, 1, -2]) if (fits(m, piece.x + dx, piece.y)) { piece.m = m; piece.x += dx; break; } }
+    if (k === 'down') { if (fits(piece.m, piece.x, piece.y + 1)) piece.y++; else land(); acc = 0; }
+    if (k === 'drop') { while (fits(piece.m, piece.x, piece.y + 1)) piece.y++; land(); acc = 0; }
+    show();
+  }
+  function cell(x, y, ink, soft) {
+    bx.fillStyle = ink; bx.globalAlpha = soft ? 0.3 : 1;
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) { bx.beginPath(); bx.arc(x * CELL + 5 + i * 9, y * CELL + 5 + j * 9, soft ? 2 : 4.1, 0, 7); bx.fill(); }
+    bx.globalAlpha = 1;
+  }
+  function show() {
+    bx.fillStyle = '#07070d'; bx.fillRect(0, 0, board.width, board.height);
+    bx.fillStyle = 'rgba(47,63,255,.28)';
+    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { bx.beginPath(); bx.arc(x * CELL + 14, y * CELL + 14, 1.2, 0, 7); bx.fill(); }
+    grid.forEach((r, y) => r.forEach((c, x) => { if (c) cell(x, y, INKS[c - 1]); }));
+    if (!over) {
+      let gy = piece.y; while (fits(piece.m, piece.x, gy + 1)) gy++;
+      piece.m.forEach((r, j) => r.forEach((c, i) => { if (c) { cell(piece.x + i, gy + j, INKS[piece.ink - 1], true); } }));
+      piece.m.forEach((r, j) => r.forEach((c, i) => { if (c) cell(piece.x + i, piece.y + j, INKS[piece.ink - 1]); }));
+    } else {
+      bx.fillStyle = 'rgba(5,5,7,.82)'; bx.fillRect(0, 150, board.width, 120);
+      bx.fillStyle = '#fff'; bx.textAlign = 'center'; bx.font = "500 22px 'Space Grotesk',sans-serif"; bx.fillText('Sofa is full', board.width / 2, 200);
+      bx.fillStyle = '#b9bcd6'; bx.font = "500 13px 'Space Grotesk',sans-serif"; bx.fillText('Space or Turn to go again', board.width / 2, 232);
+    }
+    document.getElementById('tv-score').textContent = score; document.getElementById('tv-rows').textContent = rows;
+  }
+  function gameLoop(t) {
+    gameRaf = requestAnimationFrame(gameLoop);
+    const dt = Math.min(100, t - (lastT || t)); lastT = t;
+    if (over) return;
+    acc += dt;
+    if (acc >= fallMs) { acc = 0; if (fits(piece.m, piece.x, piece.y + 1)) piece.y++; else land(); show(); }
+  }
+  let tvTimer = 0;
+  function openTv() {
+    if (cam.to === 1) return;
+    cam.to = 1; hero.classList.add('gaming'); start();
+    hero.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    tvTimer = setTimeout(() => { tv.hidden = false; newGame(); lastT = 0; gameRaf = requestAnimationFrame(gameLoop); document.getElementById('tv-back').focus(); }, reduce ? 0 : 1500);
+  }
+  function closeTv() {
+    clearTimeout(tvTimer); cancelAnimationFrame(gameRaf); gameRaf = 0;
+    tv.hidden = true; cam.to = 0; hero.classList.remove('gaming'); start();
+  }
+  const KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'turn', ArrowDown: 'down', ' ': 'drop', a: 'left', d: 'right', w: 'turn', s: 'down' };
+  addEventListener('keydown', (e) => {
+    if (tv.hidden) return;
+    if (e.key === 'Escape') return closeTv();
+    const k = KEYS[e.key]; if (k) { e.preventDefault(); act(k); }
+  });
+  for (const b of tv.querySelectorAll('[data-k]')) b.addEventListener('click', () => { act(b.dataset.k); b.blur(); });
+  document.getElementById('tv-back').addEventListener('click', closeTv);
+
+  // ---------- join code shuffle ----------
+  const WORDS = 'acorn amber anchor badge bamboo banjo beacon berry biscuit blanket bridge cabin cactus candle canoe cedar cherry cider cloud clover comet copper coral cotton daisy delta denim domino dragon ember falcon feather fern fiddle flint forest galaxy garden ginger harbor hazel honey igloo island jigsaw kettle kite lagoon lamp lantern lemon lotus magnet mango maple marble meadow mint mirror nectar noodle oasis olive orbit otter paddle panda pebble pepper piano pillow planet pocket quartz quilt rabbit radio raven ribbon river rocket saddle satin silver sketch spark spruce sunset tiger toast tulip tunnel velvet violet walnut willow winter zebra'.split(' ');
+  const pick = () => WORDS[Math.floor(Math.random() * WORDS.length)];
+  const codeEl = document.getElementById('code');
+  document.getElementById('shuffle').addEventListener('click', () => {
+    const final = `${pick()}-${pick()}-${String(Math.floor(Math.random() * 100)).padStart(2, '0')}`;
+    if (reduce) { codeEl.textContent = final; return; }
+    let n = 0;
+    const tick = setInterval(() => {
+      codeEl.textContent = ++n > 7 ? final : `${pick()}-${pick()}-${String(Math.floor(Math.random() * 100)).padStart(2, '0')}`;
+      if (n > 7) clearInterval(tick);
+    }, 55);
+  });
+
+  // ---------- copy buttons ----------
+  // Pay on the page. If anything about the form fails, the button falls back to Stripe's own page.
+  {
+    const KEYS = 'https://couch-keys.ruben-3bb.workers.dev';
+    const PK = 'pk_live_51UkQ1w98Kxf2ArHk9Isp0PdvUelG9TYlKLdjA29KMmqyz8SlySNSCc0Q3XrqLEjVylgKw7CPfzdllA8jnIrg4rmV00tJ1umx4M';
+    const pay = document.getElementById('pay');
+    const el = (id) => document.getElementById(id);
+    let stripeJs, checkout = null;
+    const loadStripe = () => stripeJs ??= new Promise((ok, no) => {
+      const tag = document.createElement('script');
+      tag.src = 'https://js.stripe.com/v3/';
+      tag.onload = () => ok(window.Stripe(PK)); tag.onerror = no;
+      document.head.append(tag);
+    });
+    const shut = () => { try { checkout?.destroy(); } catch {} checkout = null; el('pay-form').replaceChildren(); };
+    async function showKey(id) {
+      shut();
+      el('pay-note').textContent = 'Payment received. Fetching your key.';
+      el('pay-link').href = KEYS + '/thanks?session_id=' + id;
+      for (let tries = 0; tries < 6; tries++) {
+        try {
+          const reply = await fetch(KEYS + '/key?session_id=' + id);
+          if (reply.ok) {
+            el('pay-key').value = (await reply.json()).key;
+            el('pay-note').textContent = ''; el('pay-done').hidden = false;
+            return;
+          }
+        } catch {}
+        await new Promise((r) => setTimeout(r, 1500));
+      }
+      location.href = el('pay-link').href;
+    }
+    async function buy(tier, link) {
+      if (typeof pay.showModal !== 'function') { location.href = link.href; return; }
+      shut(); el('pay-done').hidden = true;
+      el('pay-title').textContent = tier === 'big' ? 'Big Couch · $15 once' : 'Couch · $5 once';
+      el('pay-note').textContent = 'Loading the payment form.';
+      pay.showModal();
+      try {
+        const [stripe, reply] = await Promise.all([
+          loadStripe(),
+          fetch(KEYS + '/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ tier }) }),
+        ]);
+        if (!reply.ok) throw new Error('checkout');
+        const { id, clientSecret } = await reply.json();
+        const make = stripe.createEmbeddedCheckoutPage ?? stripe.initEmbeddedCheckout;
+        if (!pay.open) return;
+        checkout = await make.call(stripe, { fetchClientSecret: async () => clientSecret, onComplete: () => showKey(id) });
+        if (!pay.open) { shut(); return; }
+        el('pay-note').textContent = '';
+        checkout.mount('#pay-form');
+      } catch {
+        stripeJs = undefined;
+        location.href = link.href;
+      }
+    }
+    for (const link of document.querySelectorAll('[data-buy]')) {
+      link.addEventListener('click', (e) => { e.preventDefault(); buy(link.dataset.buy, link); });
+    }
+    el('pay-close').addEventListener('click', () => pay.close());
+    pay.addEventListener('close', shut);
+    el('pay-key').addEventListener('focus', () => el('pay-key').select());
+    el('pay-copy').addEventListener('click', async () => {
+      el('pay-key').select();
+      try { await navigator.clipboard.writeText(el('pay-key').value); el('pay-copy').textContent = 'Copied'; }
+      catch { el('pay-copy').textContent = 'Press Ctrl+C to copy'; }
+    });
+  }
+
+  for (const b of document.querySelectorAll('.copy[data-copy]')) {
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+      catch { b.textContent = 'Select it'; }
+      setTimeout(() => (b.textContent = 'Copy'), 1300);
+    });
+  }
+
+  // ---------- host and guest view ----------
+  const viewer = document.getElementById('viewer');
+  const note = document.getElementById('view-note');
+  for (const tab of viewer.querySelectorAll('[role=tab]')) {
+    tab.addEventListener('click', () => {
+      const guest = tab.dataset.view === 'guest';
+      viewer.dataset.view = tab.dataset.view;
+      for (const t of viewer.querySelectorAll('[role=tab]')) t.setAttribute('aria-selected', String(t === tab));
+      for (const s of viewer.querySelectorAll('.sec')) s.textContent = guest ? '[redacted]' : s.dataset.secret;
+      for (const s of viewer.querySelectorAll('.hide-guest')) {
+        s.textContent = guest ? s.dataset.hidden : s.dataset.shown;
+        s.classList.toggle('hide-guest-on', guest);
+      }
+      const folder = viewer.querySelector('.log > div:last-child .sec');
+      if (guest) folder.textContent = 'not sent';
+      note.textContent = guest ? 'Stripped on the host before it is sent.' : 'The host always sees the original.';
+    });
+  }
+
+  // ---------- reveal on scroll ----------
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 70}ms`; io.observe(el); });
+})();
+</script>
+</body>
+</html>
