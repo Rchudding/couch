@@ -149,6 +149,12 @@ async function host(args: Args): Promise<void> {
   console.log(`  Folder:      ${cwd}`);
   console.log(`  Licence:     ${TIER_NAMES[licence?.tier ?? 'free']}\n`);
   present(ui, args);
+  if (!demo && !process.env.ANTHROPIC_API_KEY) {
+    console.log('  Note: Couch is not made or endorsed by Anthropic. You are hosting on your Claude');
+    console.log('  sign-in, and its terms may not allow sharing a session. That is at your own risk.');
+    console.log('  Hosting with your own API key (ANTHROPIC_API_KEY) is the safer way.
+');
+  }
   console.log('  Press Ctrl+C to end the room.');
 
   const shutdown = async () => {
